@@ -4,6 +4,7 @@ import model.CourierModel;
 import model.LoginCredentialsModel;
 import org.junit.After;
 
+import org.junit.Before;
 import org.junit.Test;
 
 import static data.CourierData.*;
@@ -16,6 +17,13 @@ public class CourierLoginTest extends BaseApiTest {
     private CourierModel courier;
     private Integer courierId;
 
+    @Before
+    public void init() {
+
+        courier = new CourierModel(LOGIN, PASSWORD, FIRSTNAME);
+        createCourier(courier);
+        courierId = getCourierId(courier);
+    }
 
     @After
     public void cleanUp() {
@@ -28,9 +36,6 @@ public class CourierLoginTest extends BaseApiTest {
     @DisplayName("Логин курьера - успешный")
     @Description("Проверка успешной авторизации курьера")
     public void loginCourierSuccessTest() {
-        courier = new CourierModel(LOGIN, PASSWORD, FIRSTNAME);
-        createCourier(courier);
-        courierId = getCourierId(courier);
 
         loginCourier(courier)
                 .then()
@@ -54,10 +59,6 @@ public class CourierLoginTest extends BaseApiTest {
     @DisplayName("Логин курьера - неверный пароль")
     @Description("Проверка ошибки при авторизации с неверным паролем")
     public void loginCourierWrongPasswordTest() {
-        courier = new CourierModel(LOGIN, PASSWORD, FIRSTNAME);
-        createCourier(courier);
-        courierId = getCourierId(courier);
-
         LoginCredentialsModel wrongPassword = new LoginCredentialsModel(LOGIN, "wrongPassword");
 
         loginCourier(wrongPassword)
