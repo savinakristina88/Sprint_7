@@ -8,6 +8,7 @@ import java.util.Arrays;
 
 import static data.OrderData.GET_ORDER_BY_TRACK_PATH;
 import static io.restassured.RestAssured.given;
+import static org.apache.http.HttpStatus.*;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.notNullValue;
 import static steps.OrderSteps.*;
@@ -39,7 +40,7 @@ public class OrderGetByTrackTest extends  BaseApiTest {
 
         getOrderByTrack(track)
                 .then()
-                .statusCode(200)
+                .statusCode(SC_OK)
                 .body("order", notNullValue())
                 .body("order.track", equalTo(track));
     }
@@ -54,7 +55,7 @@ public class OrderGetByTrackTest extends  BaseApiTest {
                 .get(GET_ORDER_BY_TRACK_PATH)
                 .then()
                 .log().all()
-                .statusCode(400)
+                .statusCode(SC_BAD_REQUEST)
                 .body("code", equalTo(400))
                 .body("message", equalTo("Недостаточно данных для поиска"));
     }
@@ -67,7 +68,7 @@ public class OrderGetByTrackTest extends  BaseApiTest {
 
         getOrderByTrack(invalidTrack)
                 .then()
-                .statusCode(404)
+                .statusCode(SC_NOT_FOUND)
                 .body("code", equalTo(404))
                 .body("message", equalTo("Заказ не найден"));
     }
