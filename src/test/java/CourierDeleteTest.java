@@ -12,11 +12,12 @@ import static org.hamcrest.Matchers.equalTo;
 import static steps.CourierSteps.*;
 
 public class CourierDeleteTest extends BaseApiTest {
+    private CourierModel courier;
     private Integer courierId;
 
     @Before
     public void init() {
-      CourierModel courier = new CourierModel(LOGIN, PASSWORD, FIRSTNAME);
+      courier = new CourierModel(LOGIN, PASSWORD, FIRSTNAME);
       createCourier(courier);
       courierId = getCourierId(courier);
 
