@@ -16,7 +16,10 @@ public class CourierDeleteTest extends BaseApiTest {
 
     @Before
     public void init() {
-        courierId = null;
+      CourierModel courier = new CourierModel(LOGIN, PASSWORD, FIRSTNAME);
+      createCourier(courier);
+      courierId = getCourierId(courier);
+
     }
 
     @After
@@ -30,9 +33,6 @@ public class CourierDeleteTest extends BaseApiTest {
     @DisplayName("Удаление курьера - успешный запрос возвращает ok: true")
     @Description("Проверка, что успешный запрос на удаление возвращает ok: true")
     public  void deleteCourierSuccessTest() {
-        CourierModel courier = new CourierModel(LOGIN, PASSWORD, FIRSTNAME);
-        createCourier(courier);
-        courierId = getCourierId(courier);
 
         deleteCourier(courierId)
                 .then()
