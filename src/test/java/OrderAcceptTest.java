@@ -11,6 +11,8 @@ import java.util.Arrays;
 import static data.CourierData.*;
 import static data.OrderData.ACCEPT_ORDER_PATH;
 import static io.restassured.RestAssured.given;
+import static org.apache.http.HttpStatus.*;
+
 import static org.hamcrest.Matchers.equalTo;
 import static steps.CourierSteps.*;
 import static steps.OrderSteps.*;
@@ -60,7 +62,7 @@ public class OrderAcceptTest extends BaseApiTest {
 
         acceptOrderWithCourierId(track, courierId)
                 .then()
-                .statusCode(200)
+                .statusCode(SC_OK)
                 .body("ok", equalTo(true));
     }
 
@@ -72,7 +74,7 @@ public class OrderAcceptTest extends BaseApiTest {
 
         acceptOrderWithoutCourierId(track)
                 .then()
-                .statusCode(400)
+                .statusCode(SC_BAD_REQUEST)
                 .body("message", equalTo("Недостаточно данных для поиска"));
     }
 
@@ -85,7 +87,7 @@ public class OrderAcceptTest extends BaseApiTest {
 
         acceptOrderWithCourierId(track, invalidCourierId)
                 .then()
-                .statusCode(404)
+                .statusCode(SC_NOT_FOUND)
                 .body("message", equalTo("Курьера с таким id не существует"));
     }
 
@@ -102,7 +104,7 @@ public class OrderAcceptTest extends BaseApiTest {
                 .put(ACCEPT_ORDER_PATH + "/")
                 .then()
                 .log().all()
-                .statusCode(400)
+                .statusCode(SC_BAD_REQUEST)
                 .body("message", equalTo("Недостаточно данных для поиска"));
     }
 
@@ -116,7 +118,7 @@ public class OrderAcceptTest extends BaseApiTest {
 
         acceptOrderWithCourierId(invalidOrderId, courierId)
                 .then()
-                .statusCode(404)
+                .statusCode(SC_NOT_FOUND)
                 .body("message", equalTo("Заказа с таким id не существует"));
     }
 }
