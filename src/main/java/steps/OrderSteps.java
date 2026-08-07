@@ -95,4 +95,13 @@ public class OrderSteps {
                 .log().all()
                 .extract().response();
     }
+
+    @Step("Получение ID заказа по track-номеру: {track}")
+    public static int getOrderIdByTrack(int track) {
+        Response response = getOrderByTrack(track);
+        if (response.statusCode() == 200) {
+            return response.jsonPath().getInt("order.id");
+        }
+        return -1;
+    }
 }
