@@ -84,4 +84,15 @@ public class OrderSteps {
     public static int getTrackFromOrder(Response response) {
         return response.jsonPath().getInt("track");
     }
+
+    @Step("Отмена заказа с ID: {orderId}")
+    public static Response cancelOrder (int orderId) {
+        return given()
+                .log().all()
+                .when()
+                .put(CANCEL_ORDER_PATH + "/" + orderId)
+                .then()
+                .log().all()
+                .extract().response();
+    }
 }
