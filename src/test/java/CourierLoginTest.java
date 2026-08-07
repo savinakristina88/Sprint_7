@@ -7,6 +7,7 @@ import org.junit.After;
 import org.junit.Test;
 
 import static data.CourierData.*;
+import static org.apache.http.HttpStatus.*;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.notNullValue;
 import static steps.CourierSteps.*;
@@ -33,7 +34,7 @@ public class CourierLoginTest extends BaseApiTest {
 
         loginCourier(courier)
                 .then()
-                .statusCode(200)
+                .statusCode(SC_OK)
                 .body("id", notNullValue());
     }
 
@@ -45,7 +46,7 @@ public class CourierLoginTest extends BaseApiTest {
 
         loginCourier(wrongLogin)
                 .then()
-                .statusCode(404)
+                .statusCode(SC_NOT_FOUND)
                 .body("message", equalTo("Учетная запись не найдена"));
     }
 
@@ -61,7 +62,7 @@ public class CourierLoginTest extends BaseApiTest {
 
         loginCourier(wrongPassword)
                 .then()
-                .statusCode(404)
+                .statusCode(SC_NOT_FOUND)
                 .body("message", equalTo("Учетная запись не найдена"));
     }
 
@@ -73,7 +74,7 @@ public class CourierLoginTest extends BaseApiTest {
 
         loginCourier(withoutLogin)
                 .then()
-                .statusCode(400)
+                .statusCode(SC_BAD_REQUEST)
                 .body("message", equalTo("Недостаточно данных для входа"));
     }
 
@@ -85,7 +86,7 @@ public class CourierLoginTest extends BaseApiTest {
 
         loginCourier(withoutPassword)
                 .then()
-                .statusCode(400)
+                .statusCode(SC_BAD_REQUEST)
                 .body("message", equalTo("Недостаточно данных для входа"));
     }
 
@@ -97,7 +98,7 @@ public class CourierLoginTest extends BaseApiTest {
 
         loginCourier(nonExistent)
                 .then()
-                .statusCode(404)
+                .statusCode(SC_NOT_FOUND)
                 .body("message", equalTo("Учетная запись не найдена"));
     }
 
